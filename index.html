@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1c2f4a" />
+  <title>По следу Сизого Волка — оживи карту</title>
+</head>
+<body>
+  <div id="stage"></div>
+  <div id="ar-container"></div>
+
+  <section id="start" class="screen">
+    <svg class="ridge" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">
+      <polygon points="0,120 0,78 38,40 62,66 104,18 138,62 176,34 214,74 262,26 300,70 342,44 400,82 400,120" fill="#2b4466"/>
+      <polygon points="0,120 0,98 52,70 92,92 148,58 196,94 252,66 310,96 356,76 400,100 400,120" fill="#3d5a82"/>
+      <polygon points="104,18 92,36 104,32 112,40" fill="#eef1f4"/><polygon points="262,26 250,44 262,38 272,48" fill="#eef1f4"/>
+    </svg>
+    <div class="start-body">
+      <h1>По следу<br>Сизого Волка</h1>
+      <p class="lead">Настольная игра о Хакасии. Наведите телефон на карту — и она станет объёмной.</p>
+      <ol class="steps">
+        <li>Нажмите «Оживить карту» и разрешите доступ к камере.</li>
+        <li>Положите карту на стол при хорошем свете.</li>
+        <li>Держите телефон в 25–40 см и покажите карту целиком.</li>
+      </ol>
+      <p id="start-error" class="notice" hidden></p>
+      <button id="btn-start" class="btn primary">Оживить карту</button>
+      <button id="btn-preview" class="btn quiet">Предпросмотр без камеры</button>
+    </div>
+  </section>
+
+  <div id="hud-ar" class="hud" hidden>
+    <div class="hud-top"><div id="status" class="chip search"><span class="dot"></span><span id="status-text">Запуск камеры…</span></div></div>
+    <div class="hud-bottom">
+      <button id="ar-stop" class="btn small">Стоп</button>
+      <button id="ar-anim" class="btn small">Анимация: вкл</button>
+      <button id="ar-quality" class="btn small">Качество: станд.</button>
+      <button id="ar-restart" class="btn small">Перезапуск</button>
+    </div>
+  </div>
+
+  <div id="hud-preview" class="hud" hidden>
+    <div class="hud-top"><div class="chip info"><span id="pv-stats">Предпросмотр: тяните — вращать, щипок — масштаб</span></div></div>
+    <div class="hud-bottom wrap">
+      <button id="pv-back" class="btn small">Назад</button>
+      <button id="pv-anim" class="btn small">Анимация: вкл</button>
+      <button id="pv-quality" class="btn small">Качество: станд.</button>
+      <button id="pv-map" class="btn small">Оригинал: вкл</button>
+      <button id="pv-debug" class="btn small">Зоны: выкл</button>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
